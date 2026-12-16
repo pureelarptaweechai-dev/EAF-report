@@ -9,8 +9,8 @@
     .card { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 14px; }
     h2 { margin: 0 0 12px; font-size: 18px; color: #06c755; }
     label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 13px; color: #444; }
-    input, select { width: 100%; padding: 9px; border: 1px solid #ccd0d5; border-radius: 8px; box-sizing: border-box; font-size: 15px; background: #fff; }
-    input:focus, select:focus { border-color: #06c755; outline: none; }
+    input, select, textarea { width: 100%; padding: 9px; border: 1px solid #ccd0d5; border-radius: 8px; box-sizing: border-box; font-size: 15px; background: #fff; }
+    input:focus, select:focus, textarea:focus { border-color: #06c755; outline: none; }
     .row { display: flex; gap: 8px; }
     .row > div { flex: 1; }
     .sub-label { font-size: 11px; color: #666; margin-bottom: 2px; }
@@ -113,6 +113,9 @@
   <label># สภาพ slag พอกบริเวณหน้า slag door</label>
   <input type="text" id="slagBuildup" value="" placeholder="ระบุสภาพ slag พอก (ถ้ามี)">
 
+  <label for="remarks"># หมายเหตุ (ข้อมูลอื่นๆ ที่ตรวจพบ / แผนการซ่อมเตา / การซ่อมเตาที่ได้ทำไป)</label>
+  <textarea id="remarks" rows="4" placeholder="ระบุข้อสังเกต แผนการซ่อม หรือการซ่อมที่ดำเนินการแล้ว"></textarea>
+
   <button class="btn" onclick="copyText()">📋 คัดลอกข้อความ</button>
 </div>
 
@@ -130,7 +133,7 @@
     document.getElementById('date').value = `${day}/${month}/${year}`;
 
     updatePreview();
-    document.querySelectorAll('input, select').forEach(el => {
+    document.querySelectorAll('input, select, textarea').forEach(el => {
       el.addEventListener('input', updatePreview);
     });
   };
@@ -176,6 +179,9 @@ Heat: ${v('heat')}
 
 # ตรวจสอบสภาพ slag พอก บริเวณหน้า slag door 
 ${v('slagBuildup')}
+
+# หมายเหตุ (ข้อมูลอื่นๆ ที่ตรวจพบ / แผนการซ่อมเตา / การซ่อมเตาที่ได้ทำไป)
+${v('remarks')}
 
 # มาตรฐาน bank ถมหน้าอิฐต้องไม่น้อยกว่า
 4 ชั้นอิฐ เห็นหน้าอิฐ 9 ชั้น
