@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ฟอร์มเช็คสภาพเตาหลอม</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f2f5; padding: 12px; margin: 0; color: #1c1e21; }
+    .card { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 14px; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: #06c755; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 13px; color: #444; }
+    input, select { width: 100%; padding: 9px; border: 1px solid #ccd0d5; border-radius: 8px; box-sizing: border-box; font-size: 15px; background: #fff; }
+    input:focus, select:focus { border-color: #06c755; outline: none; }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .sub-label { font-size: 11px; color: #666; margin-bottom: 2px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .btn-line { background: #06c755; color: white; }
+    .btn-copy { background: #4a5568; color: white; }
+    .btn-excel { background: #217346; color: white; }
+    pre { background: #f8f9fa; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; line-height: 1.4; color: #2d3748; }
+    .status { font-size: 12px; color: #06c755; margin-bottom: 8px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>📋 บันทึกเช็คสภาพเตาหลอม</h2>
+  <div id="userStatus" class="status">พร้อมใช้งาน</div>
+  
+  <div class="row">
+    <div>
+      <label>วันที่ (วว/ดด/ปป)</label>
+      <input type="text" id="date">
+    </div>
+    <div>
+      <label>กะ (Shift)</label>
+      <select id="shift">
+        <option value="Day">Day</option>
+        <option value="Night">Night</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Heat ล่าสุด</label>
+      <input type="number" id="heat" placeholder="เช่น 266105">
+    </div>
+    <div>
+      <label>อายุเตา (heat)</label>
+      <input type="number" id="furnaceAge" placeholder="เช่น 495">
+    </div>
+  </div>
+
+  <label># Zone RCB 1</label>
+  <input type="text" id="rcb1" value="">
+
+  <label># Zone RCB 4</label>
+  <input type="text" id="rcb4" value="">
+
+  <label># Zone RCB 2</label>
+  <input type="text" id="rcb2" value="">
+
+  <label># Zone RCB 3</label>
+  <input type="text" id="rcb3" value="">
+
+  <label># Zone Slag door</label>
+  <input type="text" id="slagDoor" value="">
+
+  <label># Zone 9-12 น.</label>
+  <div class="row">
+    <div><div class="sub-label">ถมหน้าอิฐ (ชั้น)</div><input type="number" id="z9_fill" value=""></div>
+    <div><div class="sub-label">เหลืออิฐ (ชั้น)</div><input type="number" id="z9_rem" value=""></div>
+  </div>
+
+  <label># Zone 12-3 น.</label>
+  <div class="row">
+    <div><div class="sub-label">ถมหน้าอิฐ (ชั้น)</div><input type="number" id="z12_fill" value=""></div>
+    <div><div class="sub-label">เหลืออิฐ (ชั้น)</div><input type="number" id="z12_rem" value=""></div>
+  </div>
+
+  <label># Zone 3-6 น.</label>
+  <div class="row">
+    <div><div class="sub-label">ถมหน้าอิฐ (ชั้น)</div><input type="number" id="z3_fill" value=""></div>
+    <div><div class="sub-label">เหลืออิฐ (ชั้น)</div><input type="number" id="z3_rem" value=""></div>
+  </div>
+
+  <label># Zone 6-9 น.</label>
+  <div class="row">
+    <div><div class="sub-label">ถมหน้าอิฐ (ชั้น)</div><input type="number" id="z6_fill" value=""></div>
+    <div><div class="sub-label">เหลืออิฐ (ชั้น)</div><input type="number" id="z6_rem" value=""></div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label># EBT อายุ (heat)</label>
+      <input type="number" id="ebtAge" placeholder="เช่น 82">
+    </div>
+    <div>
+      <label>สภาพ gap</label>
+      <input type="text" id="ebtGap" value="">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label># Delta อายุ (Heat)</label>
+      <input type="number" id="deltaAge" placeholder="เช่น 416">
+    </div>
+    <div>
+      <label>สภาพโดยรวม</label>
+      <input type="text" id="deltaCond" value="โ">
+    </div>
+  </div>
+
+  <button class="btn btn-line" onclick="sendToLine()">📤 ส่งรายงานเข้ากลุ่ม LINE</button>
+  <button class="btn btn-copy" onclick="copyText()">📋 คัดลอกข้อความ</button>
+  <button class="btn btn-excel" onclick="downloadCSV()">📊 โหลดเป็นไฟล์ Excel (.csv)</button>
+</div>
+
+<div class="card">
+  <strong>ตัวอย่างข้อความที่จะส่ง:</strong>
+  <pre id="preview"></pre>
+</div>
+
+<script>
+  const LIFF_ID = "YOUR_LIFF_ID"; // นำ LIFF ID จาก LINE Developers มาใส่แทนที่ตรงนี้
+
+  window.onload = async function() {
+    const d = new Date();
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = String((d.getFullYear() + 543) % 100).padStart(2, '0');
+    document.getElementById('date').value = `${day}/${month}/${year}`;
+
+    updatePreview();
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', updatePreview);
+    });
+
+    if (LIFF_ID !== "YOUR_LIFF_ID") {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (liff.isLoggedIn()) {
+          const profile = await liff.getProfile();
+          document.getElementById('userStatus').textContent = `👤 ผู้บันทึก: ${profile.displayName}`;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  };
+
+  function v(id) { return document.getElementById(id).value; }
+
+  function buildReport() {
+    return `${v('date')}. ${v('shift')}
+เตาหลอมล่าสุด
+Heat: ${v('heat')}
+เช็คสภาพเตา
+อายุเตา : ${v('furnaceAge')} heat
+# สภาพอิฐเตา
+# Zone RCB 1
+- ${v('rcb1')}
+# Zone RCB 4
+- ${v('rcb4')}
+# Zone RCB 2
+- ${v('rcb2')}
+# Zone RCB 3
+- ${v('rcb3')}
+# Zone Slag door
+- ${v('slagDoor')}
+
+# สภาพ Bank
+# Zone 9-12 น.
+- Bank ถมหน้าอิฐ ${v('z9_fill')} ชั้นเหลืออิฐ ${v('z9_rem')} ชั้น
+# Zone 12-3 น.
+- Bank ถมหน้าอิฐ ${v('z12_fill')} ชั้น เหลืออิฐ ${v('z12_rem')} ชั้น
+# Zone 3-6 น.
+- Bank ถมหน้าอิฐ ${v('z3_fill')} ชั้น เหลืออิฐ ${v('z3_rem')} ชั้น
+# Zone 6-9 น.
+- Bank ถมหน้าอิฐ ${v('z6_fill')} ชั้น เหลืออิฐ ${v('z6_rem')} ชั้น
+
+# EBT อายุ  ${v('ebtAge')} heat
+สภาพ gap ${v('ebtGap')}
+
+# Delta อายุ ${v('deltaAge')} Heat
+สภาพ ${v('deltaCond')}
+
+# slag door เคลียร์ slag ออกแล้วไม่สูงมากใช้งานต่อได้ครับ
+
+# มาตรฐาน bank ถมหน้าอิฐต้องไม่น้อยกว่า
+4 ชั้นอิฐ เห็นหน้าอิฐ 9 ชั้น
+
+# มาตรฐาน PT 100 ค่า 330 องศาเป็นต้นไปให้ตรวจเช็คเฝ้าระวัง
+หาก temp PT 100 สูงเกินค่า 380 องศาเป็นต้นไปต้องประสานงานกับงานซุบกะ NTS ตัด Sequenc เพื่อทำการแก้ไขก่อนครับ`;
+  }
+
+  function updatePreview() {
+    document.getElementById('preview').textContent = buildReport();
+  }
+
+  function copyText() {
+    navigator.clipboard.writeText(buildReport());
+    alert("คัดลอกข้อความเรียบร้อย นำไปวางใน LINE ได้เลยครับ");
+  }
+
+  async function sendToLine() {
+    const msg = buildReport();
+    if (typeof liff !== 'undefined' && liff.isApiAvailable('shareTargetPicker')) {
+      await liff.shareTargetPicker([{ type: 'text', text: msg }]);
+    } else {
+      copyText();
+    }
+  }
+
+  function downloadCSV() {
+    const headers = ['วันที่','กะ','Heatล่าสุด','อายุเตา','RCB1','RCB4','RCB2','RCB3','SlagDoor','Z9_ถม','Z9_เหลือ','Z12_ถม','Z12_เหลือ','Z3_ถม','Z3_เหลือ','Z6_ถม','Z6_เหลือ','EBT_อายุ','EBT_Gap','Delta_อายุ','Delta_สภาพ'];
+    const row = [v('date'),v('shift'),v('heat'),v('furnaceAge'),v('rcb1'),v('rcb4'),v('rcb2'),v('rcb3'),v('slagDoor'),v('z9_fill'),v('z9_rem'),v('z12_fill'),v('z12_rem'),v('z3_fill'),v('z3_rem'),v('z6_fill'),v('z6_rem'),v('ebtAge'),v('ebtGap'),v('deltaAge'),v('deltaCond')];
+    const csv = "\uFEFF" + headers.join(",") + "\n" + row.map(x => `"${x}"`).join(",");
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Furnace_Report_${v('date').replace(/\//g,'-')}_${v('shift')}.csv`;
+    link.click();
+  }
+</script>
+</body>
+</html>
