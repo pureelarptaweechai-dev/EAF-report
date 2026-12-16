@@ -111,13 +111,11 @@
     </div>
     <div>
       <label>สภาพโดยรวม</label>
-      <input type="text" id="deltaCond" value="โ">
+      <input type="text" id="deltaCond" value="">
     </div>
   </div>
 
-  <button class="btn btn-line" onclick="sendToLine()">📤 ส่งรายงานเข้ากลุ่ม LINE</button>
   <button class="btn btn-copy" onclick="copyText()">📋 คัดลอกข้อความ</button>
-  <button class="btn btn-excel" onclick="downloadCSV()">📊 โหลดเป็นไฟล์ Excel (.csv)</button>
 </div>
 
 <div class="card">
@@ -189,13 +187,12 @@ Heat: ${v('heat')}
 # Delta อายุ ${v('deltaAge')} Heat
 สภาพ ${v('deltaCond')}
 
-# slag door เคลียร์ slag ออกแล้วไม่สูงมากใช้งานต่อได้ครับ
-
 # มาตรฐาน bank ถมหน้าอิฐต้องไม่น้อยกว่า
-4 ชั้นอิฐ เห็นหน้าอิฐ 9 ชั้น
+4 ชั้นอิฐ หรือเห็นหน้าอิฐ 9 ชั้น
 
-# มาตรฐาน PT 100 ค่า 330 องศาเป็นต้นไปให้ตรวจเช็คเฝ้าระวัง
-หาก temp PT 100 สูงเกินค่า 380 องศาเป็นต้นไปต้องประสานงานกับงานซุบกะ NTS ตัด Sequenc เพื่อทำการแก้ไขก่อนครับ`;
+# มาตรฐาน PT100 
+หากมีอุณหภูมิ 330 องศาเป็นต้นไปให้ตรวจเช็คเฝ้าระวัง
+หากมีอุณหภูมิสูงกว่า 380 องศา ต้องประสานงานกับงานซุบกะ NTS ตัด Sequence เพื่อทำการแก้ไขก่อนครับ`;
   }
 
   function updatePreview() {
